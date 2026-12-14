@@ -1,0 +1,23 @@
+# İmzalama anahtarı ve parolası: ASLA depoya girmemeli
+paket/anahtar/
+*.jks
+*.keystore
+
+# Derlenmiş paketler (GitHub Releases'e yüklenir)
+*.exe
+*.apk
+*.aab
+*.zip
+paket/cikti/
+yayin/
+
+# GPL-3.0 lisanslı model ve ondan üretilen dosya (node model/hazirla.js ile üretilir)
+model/rvm/
+model/matte-data.js
+
+# Makineye özel
+*.lnk
+node_modules/
+.DS_Store
+Thumbs.db
+*.part

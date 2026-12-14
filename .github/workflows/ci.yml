@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax check
+        run: |
+          for f in js/*.js paket/web/*.js paket/android/*.js paket/link/*.js server.js model/hazirla.js; do
+            node --check "$f" || exit 1
+          done
+      - name: No secrets or build outputs committed
+        run: |
+          if git ls-files | grep -E '\.(jks|keystore|apk|aab|exe)$|^paket/anahtar/'; then
+            echo "Signing keys or binaries must not be committed"; exit 1
+          fi
+      - name: Server starts
+        run: |
+          node server.js --no-open &
+          sleep 2
+          curl -fsS http://localhost:5178/ | grep -q "<title>Kurgu"

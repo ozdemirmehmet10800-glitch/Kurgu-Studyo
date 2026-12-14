@@ -1,0 +1,20 @@
+name: Feature request / Özellik isteği
+description: Suggest a new tool or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do? / Ne yapmak istiyorsun?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Suggested solution / Önerilen çözüm
+  - type: checkboxes
+    id: local
+    attributes:
+      label: Privacy
+      options:
+        - label: This can work fully on-device (no upload of user media)

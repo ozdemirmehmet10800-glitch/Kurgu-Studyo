@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alt yazı modelini indir</title>
+<style>
+  body { margin: 0; padding: 32px 16px; background: #0f0f12; color: #ececf1; font: 15px/1.5 "Segoe UI", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 22px; } h2 { font-size: 16px; margin-top: 28px; }
+  .muted { color: #9a9aa6; }
+  ol.files { list-style: none; padding: 0; counter-reset: n; }
+  ol.files li { margin: 8px 0; }
+  ol.files a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 8px; background: #1d1d23; color: #ececf1; text-decoration: none; }
+  ol.files a::before { counter-increment: n; content: counter(n) "."; color: #16d9c9; }
+  ol.files a b { flex: 1; overflow-wrap: anywhere; }
+  ol.files a:hover { outline: 1px solid #16d9c9; }
+  ol.files a.done { opacity: .5; }
+  kbd { padding: 0 6px; border-radius: 4px; background: #2b2b33; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Otomatik alt yazı modeli</h1>
+  <p class="muted">Whisper large-v3-turbo (MIT lisansı), huggingface.co sitesinden. Toplam yaklaşık 762 MB.</p>
+
+  <h2>1. Yedi dosyanın hepsine tek tek tıkla</h2>
+  <ol class="files" id="files"></ol>
+  <p class="muted">Dosyalar İndirilenler klasörüne iner. Adlarını değiştirme. İki büyük dosyanın bitmesini bekle.</p>
+
+  <h2>2. Kurgu Stüdyo'ya yükle</h2>
+  <p>Kurgu Stüdyo'da <b>Alt yazı</b> sekmesi → <b>Otomatik alt yazı</b> → <b>Dosyalardan yükle</b>. Açılan pencerede İndirilenler klasöründen yedi dosyayı birlikte seç (<kbd>Ctrl</kbd> tuşunu basılı tutarak tıkla).</p>
+  <p class="muted">Yükleme bitince bu dosyaları İndirilenler klasöründen silebilirsin.</p>
+</main>
+<script>
+  const base = 'https://huggingface.co/onnx-community/whisper-large-v3-turbo_timestamped/resolve/b3f77bf9a8c4d5ea3415827033d1ffea7955fd9a/';
+  const files = [
+    ['config.json', '1 KB'], ['generation_config.json', '4 KB'], ['preprocessor_config.json', '1 KB'],
+    ['tokenizer.json', '2,5 MB'], ['tokenizer_config.json', '0,3 MB'],
+    ['onnx/encoder_model_q4.onnx', '425 MB'], ['onnx/decoder_model_merged_q4.onnx', '334 MB']
+  ];
+  for (const [path, size] of files) {
+    const link = document.createElement('a');
+    link.href = base + path + '?download=true';
+    link.innerHTML = '<b></b><span class="muted"></span>';
+    link.querySelector('b').textContent = path.split('/').pop();
+    link.querySelector('span').textContent = size;
+    link.addEventListener('click', () => link.classList.add('done'));
+    const item = document.createElement('li');
+    item.append(link);
+    document.getElementById('files').append(item);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+name: Bug report / Hata bildirimi
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Adımlar
+      placeholder: "1. Import a video\n2. Split at 00:05\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual / Beklenen ve olan
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [Windows exe, Windows browser (node server.js), Android APK, Web app / PWA, Other]
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS, browser and GPU / İşletim sistemi, tarayıcı, ekran kartı
+      placeholder: "Windows 11, Edge 131, RTX 3050"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Console errors, screenshots or sample file

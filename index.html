@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kurgu Stüdyo</title>
+  <link rel="icon" href="app.ico">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand"><span class="logo" data-icon="logo"></span>Kurgu Stüdyo</div>
+    <input id="projName" aria-label="Proje adı" spellcheck="false">
+    <span id="saveState"></span>
+    <div class="spacer"></div>
+    <button id="btnProjects" class="tool" title="Projeler"><span data-icon="folder"></span>Projeler</button>
+    <button id="btnUndo" class="icon-btn" title="Geri al (Ctrl+Z)" data-icon="undo"></button>
+    <button id="btnRedo" class="icon-btn" title="Yinele (Ctrl+Y)" data-icon="redo"></button>
+    <select id="aspect" title="Görüntü oranı">
+      <option value="9:16">9:16 · Dikey</option>
+      <option value="16:9">16:9 · Yatay</option>
+      <option value="1:1">1:1 · Kare</option>
+      <option value="4:5">4:5 · Gönderi</option>
+      <option value="4:3">4:3 · Klasik</option>
+      <option value="21:9">21:9 · Sinema</option>
+    </select>
+    <button id="btnExport" class="btn primary">Dışa aktar</button>
+  </header>
+
+  <main id="workspace">
+    <aside id="library">
+      <nav id="libTabs"></nav>
+      <div id="libBody"></div>
+    </aside>
+
+    <section id="stage">
+      <div id="viewport">
+        <div id="canvasWrap">
+          <canvas id="preview"></canvas>
+          <canvas id="overlay"></canvas>
+        </div>
+      </div>
+      <div id="transport">
+        <div class="time"><span id="timeNow">00:00:00</span><span class="muted"> / </span><span id="timeTotal" class="muted">00:00:00</span></div>
+        <div class="controls">
+          <button id="btnStart" class="icon-btn" title="Başa git (Home)" data-icon="start"></button>
+          <button id="btnPlay" class="icon-btn play" title="Oynat / Duraklat (Boşluk)" data-icon="play"></button>
+          <button id="btnEnd" class="icon-btn" title="Sona git (End)" data-icon="end"></button>
+        </div>
+        <div class="right">
+          <button id="btnFull" class="icon-btn" title="Tam ekran" data-icon="full"></button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="inspector"></aside>
+  </main>
+
+  <div id="resizer" title="Zaman çizelgesi yüksekliği"></div>
+
+  <section id="timelinePanel">
+    <div id="tlToolbar">
+      <button id="btnSplit" class="tool" title="Böl (S)"><span data-icon="split"></span>Böl</button>
+      <button id="btnTrimL" class="tool" title="Çizginin solunu sil (Q)"><span data-icon="trimL"></span>Sol</button>
+      <button id="btnTrimR" class="tool" title="Çizginin sağını sil (W)"><span data-icon="trimR"></span>Sağ</button>
+      <button id="btnDup" class="tool" title="Çoğalt (Ctrl+D)"><span data-icon="copy"></span>Çoğalt</button>
+      <button id="btnDelete" class="tool" title="Sil (Delete)"><span data-icon="trash"></span>Sil</button>
+      <button id="btnMulti" class="tool toggle" title="Tümünü seç (Ctrl+A). Tek tek seçmek için Ctrl ile tıkla"><span data-icon="multi"></span>Tümü</button>
+      <button id="btnFreeze" class="tool" title="Bu kareyi dondur"><span data-icon="freeze"></span>Dondur</button>
+      <button id="btnMarker" class="tool" title="İşaret ekle / kaldır (M)"><span data-icon="marker"></span>İşaret</button>
+      <div class="spacer"></div>
+      <button id="btnMagnet" class="tool toggle" title="Mıknatıs: ana parçadaki klipler boşluksuz dizilir"><span data-icon="magnet"></span>Mıknatıs</button>
+      <button id="btnSnap" class="tool toggle" title="Kenarlara yapış"><span data-icon="snap"></span>Yapış</button>
+      <button id="btnFit" class="tool" title="Tümünü sığdır">Sığdır</button>
+      <input id="zoom" type="range" min="0" max="100" value="55" title="Yakınlaştır (Ctrl + tekerlek)">
+    </div>
+    <div id="tlBody">
+      <div id="tlHeaders"></div>
+      <div id="tlScroll">
+        <div id="tlContent">
+          <div id="tlRulerRow"><canvas id="ruler"></canvas></div>
+          <div id="tlLanes"></div>
+          <div id="snapLine"></div>
+          <div id="playhead"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <input type="file" id="fileInput" multiple hidden accept="video/*,audio/*,image/*,.mkv,.mov,.srt,.vtt">
+  <div id="toasts"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/speed.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/keyframes.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/subtitles.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/smart.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/matte.js"></script>
+  <script src="js/auto.js"></script>
+  <script src="js/enhance.js"></script>
+  <script src="js/create.js"></script>
+  <script src="js/capture.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/stt.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/inspector.js"></script>
+  <script src="js/mobile.js"></script>
+  <script src="js/mp4.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
