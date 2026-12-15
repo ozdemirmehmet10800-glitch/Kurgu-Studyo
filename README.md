@@ -2,6 +2,10 @@
 
 **English** · [Türkçe](README.tr.md)
 
+**▶ [Try it in your browser](https://ozdemirmehmet10800-glitch.github.io/Kurgu-Studyo/)** · [Download for Windows / Android](https://github.com/ozdemirmehmet10800-glitch/Kurgu-Studyo/releases/latest)
+
+> The interface is currently in Turkish. English translation is planned; contributions welcome!
+
 A free, open-source video editor that runs **entirely on your device**. No account, no upload, no watermark. Your footage never leaves your computer or phone. The internet is only needed once, to download the optional speech-to-text model.
 
 It is plain HTML, CSS and JavaScript with no build step and no framework, and it ships as:
